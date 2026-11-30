@@ -1,0 +1,25 @@
+{
+  "name": "dsa-sorting-visualizer",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "build-exe": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.darshancorp.sortingvisualizer",
+    "productName": "3D DSA Sorting Visualizer",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "script.js",
+      "main.js"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}

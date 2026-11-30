@@ -1,6 +1,9 @@
 ﻿const container = document.getElementById("array-container");
+const stage = document.getElementById("stage");
 const speedInput = document.getElementById("speed");
+const viewBtn = document.getElementById("view-toggle");
 let array = [];
+let is3D = true;
 
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -14,11 +17,18 @@ function toggleButtons(state) {
     document.querySelectorAll("button").forEach(btn => btn.disabled = state);
 }
 
-function generateArray(size = 30) {
+function toggle3DView() {
+    is3D = !is3D;
+    stage.classList.toggle("stage-3d", is3D);
+    container.classList.toggle("bars-3d", is3D);
+    viewBtn.textContent = is3D ? "3D View: ON" : "3D View: OFF";
+}
+
+function generateArray(size = 28) {
     container.innerHTML = "";
     array = [];
     for (let i = 0; i < size; i++) {
-        let val = Math.floor(Math.random() * 250) + 20;
+        let val = Math.floor(Math.random() * 240) + 25;
         array.push(val);
         const bar = document.createElement("div");
         bar.classList.add("bar");
@@ -41,8 +51,8 @@ async function bubbleSort() {
                 bars[j].style.height = `${array[j]}px`;
                 bars[j + 1].style.height = `${array[j + 1]}px`;
             }
-            bars[j].style.background = "#38bdf8";
-            bars[j + 1].style.background = "#38bdf8";
+            bars[j].style.background = "";
+            bars[j + 1].style.background = "";
         }
         bars[array.length - i - 1].style.background = "#22c55e";
     }
@@ -59,17 +69,17 @@ async function selectionSort() {
             bars[j].style.background = "#f43f5e";
             await sleep(getDelay());
             if (array[j] < array[minIdx]) {
-                bars[minIdx].style.background = "#38bdf8";
+                bars[minIdx].style.background = "";
                 minIdx = j;
                 bars[minIdx].style.background = "#eab308";
             } else {
-                bars[j].style.background = "#38bdf8";
+                bars[j].style.background = "";
             }
         }
         [array[i], array[minIdx]] = [array[minIdx], array[i]];
         bars[i].style.height = `${array[i]}px`;
         bars[minIdx].style.height = `${array[minIdx]}px`;
-        bars[minIdx].style.background = "#38bdf8";
+        bars[minIdx].style.background = "";
         bars[i].style.background = "#22c55e";
     }
     toggleButtons(false);
